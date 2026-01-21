@@ -71,14 +71,14 @@ export function DocsSidebar() {
       <nav className="space-y-6 pr-4">
         <Link
           href="/docs"
-          className="flex items-center gap-2 font-bold text-lg text-slate-900"
+          className="flex items-center gap-2 font-bold text-lg text-foreground"
         >
           📚 Tambola Docs
         </Link>
 
         {docsNavigation.map((section) => (
           <div key={section.title}>
-            <h4 className="mb-2 text-sm font-semibold text-slate-900">
+            <h4 className="mb-2 text-sm font-semibold text-foreground">
               {section.title}
             </h4>
             <ul className="space-y-1">
@@ -110,7 +110,7 @@ export function DocsSidebar() {
                         "block rounded-md px-3 py-2 text-sm transition-colors",
                         isActive
                           ? "bg-primary/10 text-primary font-medium"
-                          : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                          : "text-muted-foreground hover:bg-muted hover:text-foreground",
                       )}
                     >
                       {item.title}
@@ -125,7 +125,7 @@ export function DocsSidebar() {
         <div className="border-t pt-4">
           <Link
             href="/"
-            className="flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900"
+            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
           >
             ← Back
           </Link>

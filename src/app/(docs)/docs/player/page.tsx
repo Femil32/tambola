@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PlayerGuidePage() {
   return (
-    <article className="prose prose-slate max-w-none">
+    <article className="prose prose-slate dark:prose-invert max-w-none">
       <h1>Player Guide</h1>
       <p className="lead">
         Welcome to Tambola! This guide covers everything you need to

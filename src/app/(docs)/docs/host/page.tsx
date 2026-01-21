@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function HostGuidePage() {
   return (
-    <article className="prose prose-slate max-w-none">
+    <article className="prose prose-slate dark:prose-invert max-w-none">
       <h1>Host Guide</h1>
       <p className="lead">
         Everything you need to know about creating and managing

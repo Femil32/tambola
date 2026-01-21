@@ -66,11 +66,13 @@ export function PatternVisual({
   const cells = PATTERN_CELLS[pattern];
 
   return (
-    <div className="not-prose border rounded-lg p-4 bg-slate-50">
-      <h4 className="font-semibold text-lg text-slate-900 mb-1">
+    <div className="not-prose border rounded-lg p-4 bg-muted/50">
+      <h4 className="font-semibold text-lg text-foreground mb-1">
         {title}
       </h4>
-      <p className="text-sm text-slate-600 mb-4">{description}</p>
+      <p className="text-sm text-muted-foreground mb-4">
+        {description}
+      </p>
 
       <div className="grid grid-rows-3 gap-1 max-w-sm mx-auto">
         {cells.map((row, rowIndex) => (
@@ -88,8 +90,8 @@ export function PatternVisual({
                     isHighlighted && hasNumber
                       ? "bg-primary text-primary-foreground border-primary"
                       : hasNumber
-                      ? "bg-white text-slate-700 border-slate-300"
-                      : "bg-slate-100 border-slate-200"
+                        ? "bg-card text-card-foreground border-border"
+                        : "bg-muted border-border/50",
                   )}
                 >
                   {hasNumber ? number : ""}
@@ -100,17 +102,17 @@ export function PatternVisual({
         ))}
       </div>
 
-      <div className="mt-3 flex items-center justify-center gap-4 text-xs text-slate-500">
+      <div className="mt-3 flex items-center justify-center gap-4 text-xs text-muted-foreground">
         <div className="flex items-center gap-1">
           <div className="w-3 h-3 rounded-sm bg-primary" />
           <span>Required</span>
         </div>
         <div className="flex items-center gap-1">
-          <div className="w-3 h-3 rounded-sm bg-white border border-slate-300" />
+          <div className="w-3 h-3 rounded-sm bg-card border border-border" />
           <span>Number</span>
         </div>
         <div className="flex items-center gap-1">
-          <div className="w-3 h-3 rounded-sm bg-slate-100 border border-slate-200" />
+          <div className="w-3 h-3 rounded-sm bg-muted border border-border/50" />
           <span>Empty</span>
         </div>
       </div>

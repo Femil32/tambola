@@ -21,10 +21,10 @@ export default function DocsPage() {
     <div className="not-prose">
       {/* Hero Section */}
       <section className="py-8 md:py-12">
-        <h1 className="text-4xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-4xl font-bold tracking-tight text-foreground">
           Welcome to Tambola Docs
         </h1>
-        <p className="mt-4 text-lg text-slate-600 max-w-2xl">
+        <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
           Everything you need to know about hosting and playing
           Tambola online. Choose a guide below to get started.
         </p>
@@ -47,7 +47,7 @@ export default function DocsPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <ul className="space-y-2 text-sm text-slate-600 mb-6">
+            <ul className="space-y-2 text-sm text-muted-foreground mb-6">
               <li>• Create and customize games</li>
               <li>• Configure patterns and points</li>
               <li>• Share with players via link or code</li>
@@ -63,7 +63,7 @@ export default function DocsPage() {
         <Card className="hover:shadow-md transition-shadow">
           <CardHeader>
             <div className="flex items-center gap-3 mb-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
                 <BookOpen className="h-5 w-5" />
               </div>
               <CardTitle className="text-xl">Player Guide</CardTitle>
@@ -74,7 +74,7 @@ export default function DocsPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <ul className="space-y-2 text-sm text-slate-600 mb-6">
+            <ul className="space-y-2 text-sm text-muted-foreground mb-6">
               <li>• Join games with a code or link</li>
               <li>• Understand your Tambola ticket</li>
               <li>• Learn all prize patterns</li>
@@ -89,51 +89,51 @@ export default function DocsPage() {
 
       {/* Quick Links Section */}
       <section className="mt-12 border-t pt-8">
-        <h2 className="text-xl font-semibold text-slate-900 mb-4">
+        <h2 className="text-xl font-semibold text-foreground mb-4">
           Quick Links
         </h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <Link
             href="/docs/player#patterns"
-            className="flex items-center gap-2 rounded-lg border p-3 hover:bg-slate-50 transition-colors"
+            className="flex items-center gap-2 rounded-lg border p-3 hover:bg-muted transition-colors"
           >
-            <span className="text-sm font-medium text-slate-900">
+            <span className="text-sm font-medium text-foreground">
               Prize Patterns
             </span>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-muted-foreground">
               Visual guide to all patterns
             </span>
           </Link>
           <Link
             href="/docs/host#creating-a-game"
-            className="flex items-center gap-2 rounded-lg border p-3 hover:bg-slate-50 transition-colors"
+            className="flex items-center gap-2 rounded-lg border p-3 hover:bg-muted transition-colors"
           >
-            <span className="text-sm font-medium text-slate-900">
+            <span className="text-sm font-medium text-foreground">
               Creating a Game
             </span>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-muted-foreground">
               Step-by-step guide
             </span>
           </Link>
           <Link
             href="/docs/player#joining"
-            className="flex items-center gap-2 rounded-lg border p-3 hover:bg-slate-50 transition-colors"
+            className="flex items-center gap-2 rounded-lg border p-3 hover:bg-muted transition-colors"
           >
-            <span className="text-sm font-medium text-slate-900">
+            <span className="text-sm font-medium text-foreground">
               Joining a Game
             </span>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-muted-foreground">
               How to join using code
             </span>
           </Link>
           <Link
             href="/docs/player#claims"
-            className="flex items-center gap-2 rounded-lg border p-3 hover:bg-slate-50 transition-colors"
+            className="flex items-center gap-2 rounded-lg border p-3 hover:bg-muted transition-colors"
           >
-            <span className="text-sm font-medium text-slate-900">
+            <span className="text-sm font-medium text-foreground">
               Making Claims
             </span>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-muted-foreground">
               When and how to claim
             </span>
           </Link>
