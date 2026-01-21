@@ -430,6 +430,15 @@ Despite joining late, Arjun finishes 4th on the leaderboard. He didn't feel excl
 - FR47: The system supports Four Corners pattern
 - FR48: The system supports Full House pattern
 
+### Host Manual Number Control (Growth Feature)
+
+- FR49: Hosts can choose between Auto and Manual number calling mode when creating a game
+- FR50: In Manual mode, hosts see a 1-90 number grid to select the next number
+- FR51: Already-called numbers are disabled/grayed out in the host's selection grid
+- FR52: Manually selected numbers broadcast immediately to all players via existing Pusher channel
+- FR53: Players see a "Host is selecting next number" indicator when Manual mode is active
+- FR54: Hosts can optionally see time elapsed since last number call for pacing reference
+
 ## Non-Functional Requirements
 
 ### Performance

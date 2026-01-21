@@ -1118,15 +1118,186 @@ So that **I can read comfortably in low-light environments**.
 
 ---
 
+## Epic 8: Host Manual Number Control — Stories
+
+### Epic Overview
+
+Hosts can choose to manually control which numbers are called during a game, instead of relying on automatic random calling.
+
+**User Outcome:** Hosts who want full control over game pacing can select each number manually, while players see a clear indicator that the host is controlling the game.
+
+**FRs Covered:** New FR49-FR54 (Manual calling mode)
+
+**Implementation Notes:**
+
+- Adds "Calling Mode" configuration option (Auto/Manual)
+- Host sees number selection grid (1-90)
+- Manual selection broadcasts via existing Pusher infrastructure
+- Players see "Host is selecting next number" indicator
+- **Requires Epic 1-4:** Working authentication and gameplay system
+- **Additive:** Does not modify existing auto-mode behavior
+
+---
+
+### Story 8.1: Add Calling Mode Toggle to Game Creation
+
+As a **host**,
+I want **to choose between Auto and Manual number calling when creating a game**,
+So that **I can control the game pace if desired**.
+
+**Acceptance Criteria:**
+
+**Given** I am on the game creation/configuration page
+**When** I view the settings
+**Then** I see a "Number Calling Mode" toggle with options:
+
+- Auto (default): System calls numbers automatically
+- Manual: Host selects each number
+
+**Given** I select "Manual" mode
+**When** I save the game configuration
+**Then** the mode is persisted and displayed correctly on game review
+
+**Given** I am a player viewing game settings
+**When** I see "Manual" mode is enabled
+**Then** I understand the host will be controlling number calls
+
+---
+
+### Story 8.2: Database Schema for Calling Mode
+
+As a **developer**,
+I want **the calling mode stored in the Game model**,
+So that **the game loop can behave accordingly**.
+
+**Acceptance Criteria:**
+
+**Given** Prisma schema is modified
+**When** migrations are run
+**Then** a `CallingMode` enum exists with values: `AUTO`, `MANUAL`
+**And** the `Game` model has a `callingMode` field defaulting to `AUTO`
+**And** existing games continue to work (backward compatible)
+
+**Technical Notes:**
+
+```prisma
+enum CallingMode {
+  AUTO
+  MANUAL
+}
+
+model Game {
+  // ... existing fields
+  callingMode CallingMode @default(AUTO)
+}
+```
+
+---
+
+### Story 8.3: Host Number Selection UI
+
+As a **host in Manual mode**,
+I want **to see a 1-90 number grid to select the next number**,
+So that **I can choose which number to call**.
+
+**Acceptance Criteria:**
+
+**Given** the game is in Manual mode and I am the host
+**When** the game is in progress
+**Then** I see a number selection grid (1-90) prominently displayed
+
+**Given** a number has already been called
+**When** I view the grid
+**Then** that number is visually disabled/grayed out and cannot be selected
+
+**Given** I click an available number
+**When** the click registers
+**Then** the number is immediately broadcast to all players
+**And** the number is added to my called numbers history
+**And** the grid updates to show the number as called
+
+**Given** I am on mobile
+**When** I view the grid
+**Then** numbers are touch-friendly (min 44px tap targets)
+
+---
+
+### Story 8.4: Broadcast Manually Selected Number
+
+As a **developer**,
+I want **manual number selection to use the existing broadcast infrastructure**,
+So that **players receive numbers the same way regardless of mode**.
+
+**Acceptance Criteria:**
+
+**Given** the host selects a number in Manual mode
+**When** the selection is submitted
+**Then** the API endpoint `/api/game/[gameId]/call-number` is called with `{ number: N }`
+**And** the number is validated (1-90, not already called)
+**And** the number is persisted to `calledNumbers` array
+**And** the existing `number:called` Pusher event is triggered
+**And** response time is < 500ms
+
+**Given** an invalid number is submitted (out of range or duplicate)
+**When** processed
+**Then** an error is returned and nothing is broadcast
+
+---
+
+### Story 8.5: Player Manual Mode Indicator
+
+As a **player**,
+I want **to see a clear indicator when the host is controlling numbers**,
+So that **I understand why there might be variable pacing**.
+
+**Acceptance Criteria:**
+
+**Given** I am in a game with Manual mode enabled
+**When** the game is active and waiting for the host to select
+**Then** I see a banner: "🎯 Host is selecting next number..."
+
+**Given** the host selects a number
+**When** the number is broadcast
+**Then** the banner disappears and the number appears with normal animation
+
+**Given** the game is in Auto mode
+**When** I am playing
+**Then** I do NOT see any manual mode indicator
+
+---
+
+### Story 8.6: Optional Timer Display for Manual Mode
+
+As a **host using Manual mode**,
+I want **to optionally see a timer since my last selection**,
+So that **I can pace the game appropriately**.
+
+**Acceptance Criteria:**
+
+**Given** I am in Manual mode as host
+**When** I call a number
+**Then** a timer starts counting up (0:00, 0:01, 0:02...)
+**And** I can see how long since the last call for pacing reference
+
+**Given** the timer reaches the configured interval (e.g., 10s)
+**When** I haven't selected the next number
+**Then** NO automatic fallback occurs (pure manual mode)
+**And** Optionally, the timer changes color to indicate "suggested time exceeded"
+
+**Note:** Auto-fallback behavior is out of scope for v1. Host is fully responsible in Manual mode.
+
+---
+
 ## Epic Summary (Updated)
 
-| Epic      | Title                           | FRs     | Key Outcome                                |
-| --------- | ------------------------------- | ------- | ------------------------------------------ |
-| 1         | Foundation & Authentication     | 4       | Users can register and log in              |
-| 2         | Game Creation & Configuration   | 14      | Hosts can create shareable games           |
-| 3         | Lobby & Player Joining          | 6       | Players join with tickets, ready to play   |
-| 4         | Number Calling & Marking        | 9       | Real-time gameplay with ticket interaction |
-| 5         | Claims & Game Completion        | 10      | Win prizes and complete games              |
-| 6         | Resilience & History            | 5       | Reconnection and game history              |
-| 7         | User Onboarding & Documentation | 2+      | Join page and self-service documentation   |
-| **Total** |                                 | **50+** | Complete Tambola MVP + Onboarding          |
+| Epic      | Title                           | FRs     | Key Outcome                                       |
+| --------- | ------------------------------- | ------- | ------------------------------------------------- |
+| 1         | Foundation & Authentication     | 4       | Users can register and log in                     |
+| 2         | Game Creation & Configuration   | 14      | Hosts can create shareable games                  |
+| 3         | Lobby & Player Joining          | 6       | Players join with tickets, ready to play          |
+| 4         | Number Calling & Marking        | 9       | Real-time gameplay with ticket interaction        |
+| 5         | Claims & Game Completion        | 10      | Win prizes and complete games                     |
+| 6         | Resilience & History            | 5       | Reconnection and game history                     |
+| 7         | User Onboarding & Documentation | 2+      | Join page and self-service documentation          |
+| 8         | Host Manual Number Control      | 6       | Hosts can manually select numbers during games    |
+| **Total** |                                 | **56+** | Complete Tambola MVP + Onboarding + Admin Control |

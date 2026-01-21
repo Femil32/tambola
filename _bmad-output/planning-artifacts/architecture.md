@@ -243,6 +243,7 @@ Use **Context7 MCP** for all documentation-related queries to retrieve latest do
 "game:ended"; // When Full House is claimed
 "player:joined"; // When a player joins the lobby
 "player:left"; // When a player disconnects
+"mode:waiting"; // When host is selecting next number (Manual mode)
 ```
 
 ### State Management Patterns
@@ -330,6 +331,7 @@ tambola/
 │   │       │       ├── route.ts       # GET game state
 │   │       │       ├── join/route.ts  # POST join game
 │   │       │       ├── start/route.ts # POST start game
+│   │       │       ├── call-number/route.ts # POST manual number call (Epic 8)
 │   │       │       ├── claim/route.ts # POST submit claim
 │   │       │       └── state/route.ts # GET full state (reconnect)
 │   │       └── pusher/
@@ -346,6 +348,7 @@ tambola/
 │   │       │   ├── Ticket.tsx         # Player ticket grid
 │   │       │   ├── NumberDisplay.tsx  # Called number animation
 │   │       │   ├── NumberHistory.tsx  # Last 10 numbers
+│   │       │   ├── NumberGrid.tsx     # Host 1-90 selection grid (Epic 8)
 │   │       │   ├── ClaimModal.tsx     # Pattern claim UI
 │   │       │   ├── Leaderboard.tsx    # Score display
 │   │       │   └── Lobby.tsx          # Pre-game waiting room

@@ -96,4 +96,15 @@ development_status:
   epic-7: in-progress
   7-1-join-page-with-game-code-entry: done
   7-2-user-documentation-host-player-guides: done
-  7-3-documentation-dark-mode: review
+  7-3-documentation-dark-mode: done
+  epic-7-retrospective: optional
+
+  # Epic 8 - Host Manual Number Control (Growth Feature)
+  epic-8: backlog
+  8-1-add-calling-mode-toggle-to-game-creation: backlog
+  8-2-database-schema-for-calling-mode: backlog
+  8-3-host-number-selection-ui: backlog
+  8-4-broadcast-manually-selected-number: backlog
+  8-5-player-manual-mode-indicator: backlog
+  8-6-optional-timer-display-for-manual-mode: backlog
+  epic-8-retrospective: optional

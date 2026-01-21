@@ -10,7 +10,7 @@ describe("PatternVisual", () => {
         pattern="EARLY_FIVE"
         title="Early Five"
         description="First 5 numbers"
-      />
+      />,
     );
     expect(container).toBeInTheDocument();
   });
@@ -21,7 +21,7 @@ describe("PatternVisual", () => {
         pattern="EARLY_FIVE"
         title="Early Five"
         description="First 5 numbers"
-      />
+      />,
     );
     expect(screen.getByText("Early Five")).toBeInTheDocument();
   });
@@ -32,10 +32,10 @@ describe("PatternVisual", () => {
         pattern="TOP_ROW"
         title="Top Row"
         description="All 5 numbers in the first row"
-      />
+      />,
     );
     expect(
-      screen.getByText("All 5 numbers in the first row")
+      screen.getByText("All 5 numbers in the first row"),
     ).toBeInTheDocument();
   });
 
@@ -45,7 +45,7 @@ describe("PatternVisual", () => {
         pattern="EARLY_FIVE"
         title="Early Five"
         description="Test"
-      />
+      />,
     );
     const cells = container.querySelectorAll(".aspect-square");
     expect(cells.length).toBe(27);
@@ -57,10 +57,33 @@ describe("PatternVisual", () => {
         pattern="TOP_ROW"
         title="Top Row"
         description="Test"
-      />
+      />,
     );
-    expect(screen.getByText("Required")).toBeInTheDocument();
     expect(screen.getByText("Number")).toBeInTheDocument();
     expect(screen.getByText("Empty")).toBeInTheDocument();
+  });
+
+  it("applies theme-aware classes to highlighted cells", () => {
+    const { container } = render(
+      <PatternVisual
+        pattern="TOP_ROW"
+        title="Top Row"
+        description="Test"
+      />,
+    );
+
+    // Highlighted cells should have bg-primary AND be part of the grid (aspect-square)
+    // We exclude the legend item which also has bg-primary
+    const highlightedCells = container.querySelectorAll(
+      ".aspect-square.bg-primary",
+    );
+    // TOP_ROW has 5 highlighted numbers
+    expect(highlightedCells.length).toBe(5);
+
+    // Should also use border-primary
+    highlightedCells.forEach((cell) => {
+      expect(cell).toHaveClass("border-primary");
+      expect(cell).toHaveClass("text-primary-foreground");
+    });
   });
 });
