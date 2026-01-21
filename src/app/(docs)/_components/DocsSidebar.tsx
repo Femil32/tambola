@@ -98,8 +98,11 @@ export function DocsSidebar() {
                   // For hash links on current page, use scroll spy
                   isActive = activeSection === hash;
                 } else if (!isHashLink) {
-                  // For page links without hash, check exact pathname match
-                  isActive = pathname === basePath;
+                  // For page links without hash (like "Overview"), only active if:
+                  // 1. We're on that page AND
+                  // 2. No hash section is currently active (user is at top of page)
+                  isActive =
+                    pathname === basePath && activeSection === null;
                 }
 
                 return (

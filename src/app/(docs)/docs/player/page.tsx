@@ -133,6 +133,8 @@ export default function PlayerGuidePage() {
 
           <PatternVisual
             pattern="FOUR_CORNERS"
+            secondaryPattern="FOUR_CORNERS_ALT"
+            secondaryDescription="'corners' means first & last NUMBERS in outer rows, not the literal grid edges. The corners adapt to where your numbers are!"
             title="Four Corners"
             description="Mark the first and last numbers of both the top and bottom rows (4 numbers total)."
           />
