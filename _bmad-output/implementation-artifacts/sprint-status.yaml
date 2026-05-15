@@ -68,25 +68,32 @@ development_status:
   epic-3-retrospective: done
 
   # Epic 4
-  epic-4: in-progress
-  4-1-game-loop-number-generator: ready-for-dev
-  4-2-real-time-number-display-announcement: backlog
-  4-3-interactive-ticket-marking: backlog
-  4-4-called-comparison-history: backlog
-  epic-4-retrospective: optional
+  epic-4: done
+  4-1-game-loop-number-generator: done
+  4-2-real-time-number-display-announcement: done
+  4-3-interactive-ticket-marking: done
+  4-4-called-comparison-history: done
+  epic-4-retrospective: done
 
   # Epic 5
-  epic-5: backlog
-  5-1-claim-verification-logic: backlog
-  5-2-initiating-a-claim: backlog
-  5-3-claim-result-announcement: backlog
-  5-4-pattern-completion-leaderboard: backlog
-  5-5-game-completion-full-house-force-stop: backlog
-  epic-5-retrospective: optional
+  epic-5: done
+  5-1-claim-verification-logic: done
+  5-2-initiating-a-claim: done
+  5-3-claim-result-announcement: done
+  5-4-pattern-completion-leaderboard: done
+  5-5-game-completion-full-house-force-stop: done
+  5-6-ui-layout-consistency-navigation-patterns: done
+  epic-5-retrospective: done
 
   # Epic 6
-  epic-6: backlog
-  6-1-reconnection-mid-game-recovery: backlog
-  6-2-mid-game-joining-restricted: backlog
-  6-3-basic-game-history: backlog
-  epic-6-retrospective: optional
+  epic-6: done
+  6-1-reconnection-mid-game-recovery: done
+  6-2-mid-game-joining-restricted: done
+  6-3-basic-game-history: done
+  epic-6-retrospective: done
+
+  # Epic 7
+  epic-7: in-progress
+  7-1-join-page-with-game-code-entry: done
+  7-2-user-documentation-host-player-guides: done
+  7-3-documentation-dark-mode: backlog # Deferred - P2

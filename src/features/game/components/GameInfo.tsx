@@ -20,23 +20,21 @@ interface Pattern {
 }
 
 interface GameInfoProps {
-  title: string;
-  hostName: string;
   gameCode: string;
   numberInterval: number;
   minPlayers: number;
   maxPlayers: number;
   patterns: Pattern[];
+  gameId: string;
 }
 
 export function GameInfo({
-  title,
-  hostName,
   gameCode,
   numberInterval,
   minPlayers,
   maxPlayers,
   patterns,
+  gameId,
 }: GameInfoProps) {
   const [copied, setCopied] = useState(false);
 
@@ -52,7 +50,7 @@ export function GameInfo({
 
   const handleCopyLink = async () => {
     try {
-      const link = `${window.location.origin}/game/${gameCode}`;
+      const link = `${window.location.origin}/game/${gameId}`;
       await navigator.clipboard.writeText(link);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -79,14 +77,6 @@ export function GameInfo({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {/* Game Title */}
-        <div>
-          <h3 className="text-2xl font-bold">{title}</h3>
-          <p className="text-sm text-muted-foreground">
-            Hosted by {hostName}
-          </p>
-        </div>
-
         {/* Game Code */}
         <div className="space-y-2">
           <p className="text-sm font-medium">Game Code</p>
