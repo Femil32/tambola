@@ -97,21 +97,24 @@ describe("buildMetadata", () => {
     expect(meta.robots).toEqual({ index: false, follow: false });
   });
 
-  // Load-bearing: Next only injects the opengraph-image.tsx file convention
-  // when the segment's metadata has no openGraph.images own-property.
-  it("never sets openGraph.images, so the file convention applies", () => {
+  // Next does not inherit the opengraph-image.tsx file convention into segments
+  // that export their own openGraph object, so the image must be explicit here.
+  // Without this, every page except the landing page renders no og:image at all.
+  it("sets a shared openGraph image so every page gets one", () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://webtambola.com");
     const meta = buildMetadata({
       title: "Home",
       description: "Play Tambola.",
       path: "/",
     });
-    expect(
-      Object.prototype.hasOwnProperty.call(
-        meta.openGraph ?? {},
-        "images",
-      ),
-    ).toBe(false);
+    expect(meta.openGraph?.images).toEqual([
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Web Tambola — Play Tambola online with friends",
+      },
+    ]);
   });
 });
 
