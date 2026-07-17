@@ -3,12 +3,17 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Play Tambola Online Free",
-  description:
-    "Host or join a free online Tambola (Housie) game. Real-time number calling, digital tickets, and automatic claim verification — no download, no signup to play.",
-  path: "/",
-});
+export const metadata: Metadata = {
+  ...buildMetadata({
+    title: "Play Tambola Online Free",
+    description:
+      "Host or join a free online Tambola (Housie) game. Real-time number calling, digital tickets, and automatic claim verification — no download, no signup to play.",
+    path: "/",
+  }),
+  // The root layout's title.template only applies to child segments, and
+  // app/page.tsx shares the root segment — so the brand suffix must be explicit.
+  title: { absolute: "Play Tambola Online Free | Web Tambola" },
+};
 
 export default function Home() {
   return (
