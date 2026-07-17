@@ -84,7 +84,7 @@ Auth-gated routes get **both**. `Disallow` in robots.txt saves crawl budget but 
 |---|---|
 | `app/layout.tsx` | Replace scaffold metadata with `metadataBase`, title template `%s \| Web Tambola`, default description, default OG/Twitter. `<html lang="en">` is already correct. |
 | `app/page.tsx` | `buildMetadata` for landing. Fix logo `<Link href="#">` → `href="/"` (currently a dead internal link on the landing page itself). |
-| `app/(docs)/layout.tsx` | Keep the existing title template, reroute description/OG through `buildMetadata` for base URL + canonical inheritance. Template becomes `%s \| Web Tambola Docs`. |
+| `app/(docs)/layout.tsx` | Keep the existing title template (`%s \| Web Tambola Docs`); set title/description directly, **not** through `buildMetadata`, and set no canonical at this level. A layout-level canonical is inherited by any child segment that omits its own, which would collapse `/docs`, `/docs/host`, and `/docs/player` onto a single canonical URL. Each child page sets its own canonical instead. |
 | `app/(docs)/docs/page.tsx` | Per-page title, description, canonical. |
 | `app/(docs)/docs/host/page.tsx` | Per-page title, description, canonical. |
 | `app/(docs)/docs/player/page.tsx` | Per-page title, description, canonical. |
@@ -97,15 +97,15 @@ Auth-gated routes get **both**. `Disallow` in robots.txt saves crawl budget but 
 | `app/dashboard/layout.tsx` | `noIndex: true` — covers every dashboard child at one point |
 | `app/robots.ts` | Allow all; disallow `/api/`, `/dashboard/`, `/game/`; absolute sitemap URL |
 | `app/sitemap.ts` | The 6 routes from `ROUTES`, with priorities. Static — no DB reads. |
-| `app/opengraph-image.png` | Static default OG image, 1200×630 |
+| `app/opengraph-image.tsx` | Default OG image, 1200×630, rendered via `next/og`'s `ImageResponse` |
 
 ## OpenGraph images
 
-One static 1200×630 image, shared across all pages.
+One 1200×630 image, shared across all pages, implemented as `app/opengraph-image.tsx` and rendered via `next/og`'s `ImageResponse` — not a static PNG asset. No image-generation tool was available during implementation, so the image is authored as code (system fonts and inline styles only, no font fetching or external assets) rather than supplied as a binary. This yields the same single shared image as a static PNG would have, but keeps it editable and reviewable in the diff; Next caches the rendered output, so it is not regenerated per request.
 
-Dynamic per-page OG via `next/og` `ImageResponse` was considered and rejected for now. It pays off on sites with many per-item pages (posts, products); with 6 indexable routes it adds runtime cost and font-loading complexity for no gain. Revisit alongside the content spec.
+Per-page dynamic OG images via `next/og` (a distinct image per route, e.g. per blog post) were considered and rejected for now. That pays off on sites with many per-item pages; with 6 indexable routes it adds runtime cost and complexity for no gain. Revisit alongside the content spec.
 
-The image itself needs designing — either generated during implementation or supplied by the user. A task, not a blocker.
+Because Next only injects the `opengraph-image.tsx` file convention into a segment that has no `openGraph` object of its own, and every page here sets one via `buildMetadata`, each page must reference this image explicitly (`OG_IMAGE` in `src/lib/seo.ts`) rather than relying on the file convention to attach it automatically.
 
 ## Structured data
 
@@ -150,7 +150,7 @@ This catches drift: someone adds a page and forgets the sitemap. Cheap, and it i
 
 Outside the code, after deployment:
 
-1. Set `NEXT_PUBLIC_SITE_URL` to the real domain.
+1. Set `NEXT_PUBLIC_SITE_URL` to the real domain **at build time** — Next inlines `process.env.NEXT_PUBLIC_*` values during the build, so `metadataBase`, canonicals, and sitemap entries are baked into the prerendered output. Setting it only in the runtime environment does nothing: an image built against a staging URL and later promoted to production, with the production domain set only at runtime, will fail silently and serve staging canonicals/sitemap entries from the live domain. Changing the domain requires a rebuild, not a restart.
 2. Verify `/robots.txt` and `/sitemap.xml` render with absolute production URLs.
 3. Submit the sitemap to Google Search Console.
 4. Validate structured data with Google's Rich Results Test.

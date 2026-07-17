@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - Brand name is exactly **`Web Tambola`**. Never "Tambola Inc.", never "Temp Init".
-- **`buildMetadata` must never set `openGraph.images`.** Next merges the `opengraph-image.tsx` file convention into a segment only when that segment's metadata lacks an `images` own-property (`mergeStaticMetadata` in `next/src/lib/metadata/resolve-metadata.ts` checks `hasOwnProperty('images')`). Adding an `images` key anywhere in `buildMetadata` silently kills the OG image on every page.
+- **`buildMetadata` must always set `openGraph.images` explicitly, from the shared `OG_IMAGE` descriptor.** Next collects the `opengraph-image.tsx` file convention per-directory and does **not** inherit it into a segment that exports its own `openGraph` object — every page here does, via `buildMetadata`. Omitting the `images` key is not sufficient to inherit the file convention; it only leaves the segment with no OG image at all. That is exactly what happened during execution: with `images` omitted, `og:image` appeared on `/` only, because only the root segment lacked a competing `openGraph` object.
 - `src/lib` is fan-out 0 per `CLAUDE.md` — `seo.ts` and `structured-data.ts` may import each other and `next` types, nothing from `src/features` or `src/app`.
 - Tests sit beside source as `*.test.ts`, per repo convention.
 - Package manager is **pnpm**. No Prettier — ESLint only.
@@ -144,21 +144,24 @@ describe("buildMetadata", () => {
     expect(meta.robots).toEqual({ index: false, follow: false });
   });
 
-  // Load-bearing: Next only injects the opengraph-image.tsx file convention
-  // when the segment's metadata has no openGraph.images own-property.
-  it("never sets openGraph.images, so the file convention applies", () => {
+  // Next does not inherit the opengraph-image.tsx file convention into segments
+  // that export their own openGraph object, so the image must be explicit here.
+  // Without this, every page except the landing page renders no og:image at all.
+  it("sets a shared openGraph image so every page gets one", () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://webtambola.com");
     const meta = buildMetadata({
       title: "Home",
       description: "Play Tambola.",
       path: "/",
     });
-    expect(
-      Object.prototype.hasOwnProperty.call(
-        meta.openGraph ?? {},
-        "images",
-      ),
-    ).toBe(false);
+    expect(meta.openGraph?.images).toEqual([
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Web Tambola — Play Tambola online with friends",
+      },
+    ]);
   });
 });
 
@@ -206,6 +209,17 @@ export const SITE = {
   description:
     "Free online Tambola (Housie). Host a game night with real-time number calling, digital tickets, and automatic claim verification — no download required.",
   locale: "en_US",
+} as const;
+
+// Next collects opengraph-image.tsx per-directory and does NOT inherit it into a
+// segment that exports its own `openGraph` object — which every page here does,
+// via buildMetadata. So the image must be referenced explicitly rather than left
+// to the file convention. metadataBase resolves this relative URL to an absolute one.
+export const OG_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: `${SITE.name} — ${SITE.tagline}`,
 } as const;
 
 const LOCALHOST_BASE_URL = "http://localhost:3000";
@@ -284,7 +298,10 @@ export function buildMetadata({
     robots: noIndex
       ? { index: false, follow: false }
       : { index: true, follow: true },
-    // No `images` key here — see Global Constraints.
+    // images is set explicitly from OG_IMAGE — see Global Constraints. Next
+    // does not inherit the opengraph-image.tsx file convention into a segment
+    // that exports its own openGraph object, so omitting this key would leave
+    // every page but the landing page with no og:image.
     openGraph: {
       title,
       description,
@@ -292,6 +309,7 @@ export function buildMetadata({
       siteName: SITE.name,
       locale: SITE.locale,
       type: "website",
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
@@ -1355,11 +1373,11 @@ Then add as the first child of the returned `<article>`:
 Run: `pnpm dev`
 
 ```bash
-curl -s http://localhost:3000 | grep -c 'application/ld+json'
+curl -s http://localhost:3100 | grep -o 'application/ld+json' | wc -l
 curl -s http://localhost:3000/docs/player | grep -o '"@type":"HowTo"'
 ```
 
-Expected: `2` from the landing (WebSite + SoftwareApplication), and `"@type":"HowTo"` from the player guide.
+Expected: `2` from the landing (WebSite + SoftwareApplication), and `"@type":"HowTo"` from the player guide. (`grep -c` counts matching *lines*, not occurrences — the page HTML is a single line, so it would always print `1` regardless of how many `application/ld+json` blocks are present; `grep -o | wc -l` counts occurrences instead.)
 
 Stop the dev server.
 
@@ -1386,7 +1404,7 @@ The spec called for a static `opengraph-image.png`. It is implemented instead as
 
 **Interfaces:**
 - Consumes: `SITE` from `@/lib/seo` (Task 1).
-- Produces: an `og:image` on every route, via the file convention.
+- Produces: the actual image content, served at `/opengraph-image`. Every route references it explicitly through the `OG_IMAGE` descriptor in `src/lib/seo.ts` (via `buildMetadata`, or directly in the root layout) — not through Next's per-directory file-convention inheritance, which does not reach a segment that exports its own `openGraph` object.
 
 Uses only system-font stacks and inline styles — no font fetching, no external assets, so it cannot fail at build over a network hiccup. Every element carries an explicit `display: "flex"`; Satori (the renderer behind `ImageResponse`) throws on multi-child elements without it.
 
@@ -1469,7 +1487,7 @@ Open `/tmp/og.png` and confirm it reads "Web Tambola" on a dark background, with
 
 - [ ] **Step 3: Verify og:image now appears on pages**
 
-This is the check that proves the Global Constraint held — that `buildMetadata` leaving out `openGraph.images` lets the file convention inject the image.
+This is the check that proves the Global Constraint held — that `buildMetadata` setting `openGraph.images` explicitly from `OG_IMAGE` puts the image on every route, not just the landing page (which is the only segment the file convention alone would have reached).
 
 ```bash
 curl -s http://localhost:3000 | grep -i 'og:image'
@@ -1478,7 +1496,7 @@ curl -s http://localhost:3000/docs/host | grep -i 'og:image'
 
 Expected: both print an `og:image` meta tag with an absolute URL.
 
-If either prints nothing, `buildMetadata` has grown an `openGraph.images` key — remove it rather than hardcoding the image per page.
+If either prints nothing, `buildMetadata` has lost its `openGraph.images` key — restore it from `OG_IMAGE` rather than relying on the file convention, which does not reach a segment with its own `openGraph` object.
 
 Stop the dev server.
 
@@ -1505,7 +1523,7 @@ git commit -m "feat(seo): add shared OpenGraph image via next/og"
 
 Not code. The user does these after the domain is chosen and the site is deployed.
 
-- [ ] Set `NEXT_PUBLIC_SITE_URL` to the real production domain in the deployment environment. The build fails without it, by design.
+- [ ] Set `NEXT_PUBLIC_SITE_URL` to the real production domain **at build time**, not just in the runtime environment. Next inlines `process.env.NEXT_PUBLIC_*` values at build time — `metadataBase`, every canonical, and every sitemap entry are baked into the prerendered output. A runtime-only value silently does nothing: if an image is built with a staging URL and later promoted to production with the production URL set only in the runtime environment, nothing errors, but every canonical and sitemap entry on the live site still points at staging. Changing the domain requires a rebuild, not a restart. The build fails without the variable set at all, by design.
 - [ ] Verify `https://<domain>/robots.txt` and `https://<domain>/sitemap.xml` render with absolute production URLs — not localhost.
 - [ ] Submit the sitemap to Google Search Console.
 - [ ] Validate the structured data with Google's Rich Results Test.
