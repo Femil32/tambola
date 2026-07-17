@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { howToSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
   title: "Host Guide",
@@ -8,9 +10,43 @@ export const metadata: Metadata = buildMetadata({
   path: "/docs/host",
 });
 
+const hostHowTo = howToSchema({
+  name: "How to host a Tambola game online",
+  description:
+    "Create, configure, share, and run an online Tambola (Housie) game as the host.",
+  path: "/docs/host",
+  steps: [
+    {
+      name: "Create the game",
+      text: "Enter a game title, configure the options, and create the game from your dashboard.",
+    },
+    {
+      name: "Customize prize patterns and points",
+      text: "Choose which prize patterns are enabled and set the point values awarded for each.",
+    },
+    {
+      name: "Set the number call interval and player limits",
+      text: "Pick how fast numbers are called and set the minimum and maximum number of players.",
+    },
+    {
+      name: "Share the game",
+      text: "Send players the shareable link or the 6-digit game code.",
+    },
+    {
+      name: "Start the game",
+      text: "Wait in the lobby until enough players have joined, then start the game.",
+    },
+    {
+      name: "Monitor progress and handle claims",
+      text: "Watch numbers being called and review player claims as they are verified.",
+    },
+  ],
+});
+
 export default function HostGuidePage() {
   return (
     <article className="prose prose-slate dark:prose-invert max-w-none">
+      <JsonLd data={hostHowTo} />
       <h1>Host Guide</h1>
       <p className="lead">
         Everything you need to know about creating and managing

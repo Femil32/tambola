@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  websiteSchema,
+  softwareApplicationSchema,
+} from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   ...buildMetadata({
@@ -18,6 +23,8 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
+      <JsonLd data={websiteSchema()} />
+      <JsonLd data={softwareApplicationSchema()} />
       <header className="px-4 lg:px-6 h-14 flex items-center border-b">
         <Link className="flex items-center justify-center" href="/">
           <span className="font-bold text-xl">Web Tambola</span>

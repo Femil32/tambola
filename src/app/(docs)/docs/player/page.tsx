@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { PatternVisual } from "../../_components/PatternVisual";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { howToSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
   title: "Player Guide",
@@ -9,9 +11,39 @@ export const metadata: Metadata = buildMetadata({
   path: "/docs/player",
 });
 
+const playerHowTo = howToSchema({
+  name: "How to play Tambola online",
+  description:
+    "Join a game, read your ticket, mark called numbers, and claim prizes in online Tambola (Housie).",
+  path: "/docs/player",
+  steps: [
+    {
+      name: "Join a game",
+      text: "Open the direct link from your host, or enter the 6-digit game code on the join page.",
+    },
+    {
+      name: "Understand your ticket",
+      text: "Read your 3x9 ticket grid and learn which number range each column covers.",
+    },
+    {
+      name: "Learn the prize patterns",
+      text: "Check which prize patterns the host enabled and what each one requires.",
+    },
+    {
+      name: "Mark numbers as they are called",
+      text: "Tap each number on your ticket as the host calls it.",
+    },
+    {
+      name: "Make a claim",
+      text: "Claim a pattern as soon as you complete it; the claim is verified automatically.",
+    },
+  ],
+});
+
 export default function PlayerGuidePage() {
   return (
     <article className="prose prose-slate dark:prose-invert max-w-none">
+      <JsonLd data={playerHowTo} />
       <h1>Player Guide</h1>
       <p className="lead">
         Welcome to Tambola! This guide covers everything you need to
