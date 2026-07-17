@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { JoinForm } from "./_components/JoinForm";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Join a Game | Tambola",
+export const metadata: Metadata = buildMetadata({
+  title: "Join a Tambola Game",
   description:
-    "Enter a game code to join a Tambola game with friends and family",
-};
+    "Enter a 6-digit game code to join a Tambola (Housie) game with friends and family. No account needed to play.",
+  path: "/join",
+});
 
 export default function JoinPage() {
   return (

@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import prisma from "@/lib/prisma";
 import { GameLobbyClient } from "./game-lobby-client";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Game Lobby",
+  description: "Tambola game lobby.",
+  path: "/game",
+  noIndex: true,
+});
 
 interface PageProps {
   params: Promise<{

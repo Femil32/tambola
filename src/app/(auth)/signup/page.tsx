@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { SignupForm } from "@/features/auth/components/SignupForm";
 import {
   Card,
@@ -7,6 +8,14 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import Link from "next/link";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Sign Up",
+  description:
+    "Create a free Web Tambola account to host online Tambola games for friends, family, and events.",
+  path: "/signup",
+});
 
 export default function SignupPage() {
   return (

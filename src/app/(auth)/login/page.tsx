@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
 import { LoginForm } from "@/features/auth/components/LoginForm";
 import Link from "next/link";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Log In",
+  description: "Log in to your Web Tambola account.",
+  path: "/login",
+  noIndex: true,
+});
 
 export default function LoginPage() {
   return (
