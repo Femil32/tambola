@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
-import { SITE } from "@/lib/seo";
+import { SITE, OG_IMAGE } from "@/lib/seo";
 
-export const alt = `${SITE.name} — ${SITE.tagline}`;
-export const size = { width: 1200, height: 630 };
+export const alt = OG_IMAGE.alt;
+export const size = { width: OG_IMAGE.width, height: OG_IMAGE.height };
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
