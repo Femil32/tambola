@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Host Guide",
   description:
-    "Learn how to create, customize, and manage Tambola games as a host.",
-};
+    "How to host a Tambola game online: create a game, choose prize patterns and points, share the game code, call numbers, and verify claims.",
+  path: "/docs/host",
+});
 
 export default function HostGuidePage() {
   return (

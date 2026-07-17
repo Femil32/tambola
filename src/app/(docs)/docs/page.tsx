@@ -9,12 +9,14 @@ import {
   CardContent,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Documentation",
   description:
-    "Learn how to host and play Tambola games with our comprehensive guides.",
-};
+    "Complete guides for hosting and playing Tambola (Housie) online — game setup, tickets, prize patterns, and claims.",
+  path: "/docs",
+});
 
 export default function DocsPage() {
   return (

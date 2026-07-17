@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { PatternVisual } from "../../_components/PatternVisual";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Player Guide",
   description:
-    "Learn how to join games, understand your ticket, and claim prizes in Tambola.",
-};
+    "How to play Tambola online: join with a game code, read your ticket, mark numbers, and claim prize patterns like Early Five, lines, and Full House.",
+  path: "/docs/player",
+});
 
 export default function PlayerGuidePage() {
   return (

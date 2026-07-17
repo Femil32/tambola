@@ -4,20 +4,15 @@ import Link from "next/link";
 import { MobileSidebar } from "./_components/MobileSidebar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "./_components/ThemeToggle";
+import { SITE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: {
-    template: "%s | Tambola Docs",
-    default: "Documentation | Tambola",
+    template: `%s | ${SITE.name} Docs`,
+    default: `Documentation | ${SITE.name}`,
   },
   description:
-    "Learn how to host and play Tambola games with our comprehensive guides.",
-  openGraph: {
-    title: "Tambola Documentation",
-    description:
-      "Comprehensive guides for hosting and playing online Tambola games.",
-    type: "website",
-  },
+    "Learn how to host and play Tambola (Housie) games online, with complete guides for hosts and players.",
 };
 
 export default function DocsLayout({
