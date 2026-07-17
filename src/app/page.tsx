@@ -1,12 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Play Tambola Online Free",
+  description:
+    "Host or join a free online Tambola (Housie) game. Real-time number calling, digital tickets, and automatic claim verification — no download, no signup to play.",
+  path: "/",
+});
 
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <header className="px-4 lg:px-6 h-14 flex items-center border-b">
-        <Link className="flex items-center justify-center" href="#">
-          <span className="font-bold text-xl">Tambola</span>
+        <Link className="flex items-center justify-center" href="/">
+          <span className="font-bold text-xl">Web Tambola</span>
         </Link>
         <nav className="ml-auto flex gap-4 sm:gap-6">
           <Link
